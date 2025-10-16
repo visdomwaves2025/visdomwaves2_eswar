@@ -1,0 +1,753 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { Check, Play, Star, ChevronRight, Cpu, Headset, BarChart, Sparkles, Bot, Zap, MessageSquare, ChevronDown, MoreHorizontal, Globe, BookOpen, ChevronLeft, ArrowRight } from 'lucide-react';
+import { ParentTestimonialCard } from '@/components/ParentTestimonialCard';
+import { StatCard } from '@/components/StatCard';
+import { CurriculumSection } from '@/components/CurriculumSection';
+
+// Add this type at the top of the file
+type FeatureCardProps = {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  className?: string;
+};
+
+// Reusable FeatureCard component
+const FeatureCard = ({ icon, title, description, className = '' }: FeatureCardProps) => (
+  <div className={`bg-white p-8 rounded-xl shadow-md hover:shadow-lg transition-shadow ${className}`}>
+    <div className="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 mb-4">
+      {icon}
+    </div>
+    <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
+    <p className="text-gray-600">{description}</p>
+  </div>
+);
+
+export default function Home() {
+  return (
+    <main className="min-h-screen">
+      {/* Hero Section */}
+      <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20 lg:py-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="text-center lg:text-left">
+              <h1 className="text-4xl lg:text-5xl font-bold mb-6 leading-tight">
+                Revolutionizing Education with AI-Powered Learning
+              </h1>
+              <p className="text-xl mb-8 text-blue-100">
+                Personalized, adaptive learning experiences that help students achieve their full potential with the power of artificial intelligence.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <Link
+                  href="/demo"
+                  className="bg-white text-blue-700 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-center shadow-lg hover:shadow-xl transform hover:-translate-y-0.5"
+                >
+                  Watch Demo
+                </Link>
+                <Link
+                  href="/signup"
+                  className="bg-transparent border-2 border-white/20 hover:bg-white/10 px-8 py-3 rounded-lg font-semibold transition-colors text-center"
+                >
+                  Start Free Trial
+                </Link>
+              </div>
+              <div className="mt-8 flex items-center justify-center lg:justify-start space-x-6">
+                <div className="flex -space-x-2">
+                  {[1, 2, 3, 4].map((i) => (
+                    <div key={i} className="w-10 h-10 rounded-full bg-white/20 border-2 border-white flex items-center justify-center text-sm font-medium">
+                      {i}+K
+                    </div>
+                  ))}
+                </div>
+                <div className="text-left">
+                  <p className="text-blue-100 font-medium">Trusted by 10,000+ students</p>
+                  <div className="flex items-center mt-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star key={star} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                    ))}
+                    <span className="ml-2 text-blue-100">5.0 (2,500+ reviews)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="relative">
+              <div className="relative z-10 bg-white/10 backdrop-blur-sm rounded-2xl p-8 w-full max-w-md mx-auto h-96 flex items-center justify-center overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl"></div>
+                <div className="relative z-10 text-center">
+                  <div className="w-40 h-40 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-6 flex items-center justify-center text-6xl shadow-xl">
+                    <Bot className="w-20 h-20 text-white" />
+                  </div>
+                  <p className="text-blue-100 font-medium">Meet your AI Learning Assistant</p>
+                </div>
+              </div>
+              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-blue-400 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob"></div>
+              <div className="absolute -top-6 -left-6 w-40 h-40 bg-purple-400 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-2000"></div>
+              <div className="absolute -bottom-8 left-20 w-24 h-24 bg-pink-400 rounded-full mix-blend-multiply filter blur-xl opacity-70 animate-blob animation-delay-4000"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Visdom waves? */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+              Why Choose Visdom waves?
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Transform Your Learning Journey
+            </h2>
+            <p className="text-lg text-gray-600">
+              Experience the future of education with our cutting-edge platform designed to help you succeed.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            {/* Feature Cards */}
+            <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <FeatureCard
+                icon={<Cpu className="w-6 h-6" />}
+                title="AI-Powered Learning"
+                description="Personalized learning paths powered by advanced AI algorithms that adapt to your unique learning style and pace."
+                className="hover:border-blue-500 hover:border-opacity-30 transition-all duration-300 transform hover:-translate-y-1"
+              />
+              <FeatureCard
+                icon={<Headset className="w-6 h-6" />}
+                title="Smart Tutoring"
+                description="24/7 access to AI tutors that provide instant help and guidance whenever you need it."
+                className="hover:border-green-500 hover:border-opacity-30 transition-all duration-300 transform hover:-translate-y-1"
+              />
+              <FeatureCard
+                icon={<BarChart className="w-6 h-6" />}
+                title="Adaptive Feedback"
+                description="Get real-time feedback and recommendations to improve your understanding and performance."
+                className="hover:border-purple-500 hover:border-opacity-30 transition-all duration-300 transform hover:-translate-y-1"
+              />
+            </div>
+            
+            {/* AI Learning Assistant Card */}
+            <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-6 text-white shadow-lg hover:shadow-xl transition-shadow">
+              <div className="flex items-center justify-between mb-6">
+                <h3 className="text-xl font-bold">AI Learning Assistant</h3>
+                <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                  <Bot className="w-5 h-5" />
+                </div>
+              </div>
+              
+              {/* AI Recommendation */}
+              <div className="bg-white/10 backdrop-blur-sm p-4 rounded-xl mb-6">
+                <div className="flex items-start space-x-3">
+                  <div className="bg-white/20 p-1.5 rounded-full">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <h4 className="font-medium text-sm mb-1">AI Recommendation</h4>
+                    <p className="text-xs text-blue-100 opacity-90">Based on your progress, we recommend focusing on Machine Learning concepts next.</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Progress */}
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium">Weekly Progress</span>
+                  <span className="text-xs bg-white/20 px-2 py-0.5 rounded-full">75%</span>
+                </div>
+                <div className="w-full bg-white/20 rounded-full h-2">
+                  <div className="bg-white h-2 rounded-full w-3/4"></div>
+                </div>
+              </div>
+              
+              {/* Stats */}
+              <div className="grid grid-cols-3 gap-4 text-center text-sm">
+                <div>
+                  <div className="text-2xl font-bold">12+</div>
+                  <div className="text-xs opacity-80">Hours</div>
+                </div>
+                <div className="border-l border-r border-white/20">
+                  <div className="text-2xl font-bold">8</div>
+                  <div className="text-xs opacity-80">Lessons</div>
+                </div>
+                <div>
+                  <div className="text-2xl font-bold">15</div>
+                  <div className="text-xs opacity-80">Quizzes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Explore the Tapestry of Time - Modern Redesign */}
+      <section className="py-20 bg-gradient-to-br from-[#001a2c] to-[#00334e] text-white overflow-hidden relative">
+        {/* Decorative elements */}
+        <div className="absolute inset-0 overflow-hidden opacity-20">
+          <div className="absolute -top-1/2 -right-1/4 w-full h-full bg-radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0) 70%) rounded-full"></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16" data-aos="fade-up">
+            <span className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full text-sm font-medium mb-4 text-white/90">
+              Time Travel Through Learning
+            </span>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-clip-text text-transparent bg-gradient-to-r from-white to-blue-100">
+              Explore the Tapestry of Time
+            </h2>
+            <p className="text-lg text-blue-100 max-w-3xl mx-auto leading-relaxed">
+              Journey through history with our immersive educational platform that brings the past to life through interactive experiences and expert-led explorations.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+            {[
+              {
+                title: "Historical Archives",
+                description: "Access a vast collection of historical resources, primary sources, and multimedia content from different eras.",
+                icon: "📜",
+                gradient: "from-purple-500 to-blue-500"
+              },
+              {
+                title: "Interactive Timelines",
+                description: "Navigate through history with our dynamic, interactive timelines that connect events across different periods.",
+                icon: "⏳",
+                gradient: "from-amber-500 to-orange-500"
+              },
+              {
+                title: "Expert-Led Expeditions",
+                description: "Join live sessions with historians and archaeologists exploring historical sites and artifacts.",
+                icon: "🔍",
+                gradient: "from-emerald-500 to-teal-500"
+              }
+            ].map((item, index) => (
+              <div 
+                key={index} 
+                className="group bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/[0.08] transition-all duration-300 transform hover:-translate-y-2 shadow-xl hover:shadow-2xl hover:shadow-blue-900/20 overflow-hidden relative"
+                data-aos="fade-up"
+                data-aos-delay={index * 100}
+              >
+                <div className={`absolute -top-10 -right-10 w-32 h-32 rounded-full bg-gradient-to-br ${item.gradient} opacity-20 group-hover:opacity-30 transition-opacity duration-500`}></div>
+                <div className={`w-16 h-16 rounded-2xl mb-6 flex items-center justify-center text-3xl bg-gradient-to-br ${item.gradient} shadow-lg`}>
+                  {item.icon}
+                </div>
+                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-white/90">{item.title}</h3>
+                <p className="text-blue-100/80 mb-6 leading-relaxed">{item.description}</p>
+                <button className="inline-flex items-center text-sm font-medium text-white/90 hover:text-white group-hover:translate-x-1 transition-all duration-300">
+                  Discover more
+                  <ChevronRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {[
+              {
+                title: "Immersive Learning Journeys",
+                description: "Experience history through virtual reality reconstructions and 3D models of historical sites and artifacts.",
+                icon: "🌐",
+                features: ["VR Tours", "3D Artifacts", "Historical Reenactments"]
+              },
+              {
+                title: "Personalized Learning Paths",
+                description: "Follow customized learning journeys based on your interests and progress, with adaptive content recommendations.",
+                icon: "🎯",
+                features: ["AI Recommendations", "Progress Tracking", "Skill Assessments"]
+              }
+            ].map((item, index) => (
+              <div 
+                key={index} 
+                className="bg-white/5 backdrop-blur-sm border border-white/5 rounded-2xl p-8 hover:bg-white/[0.08] transition-all duration-300 overflow-hidden relative group"
+                data-aos="fade-up"
+                data-aos-delay={index * 100 + 150}
+              >
+                <div className="flex items-start">
+                  <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center text-2xl mr-5 flex-shrink-0 shadow-lg">
+                    {item.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-bold mb-3 text-white">{item.title}</h3>
+                    <p className="text-blue-100/80 mb-4">{item.description}</p>
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      {item.features.map((feature, i) => (
+                        <span key={i} className="text-xs font-medium px-3 py-1.5 bg-white/10 rounded-full text-white/80">
+                          {feature}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-gradient-to-tr from-blue-500/10 to-transparent rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-16 text-center" data-aos="fade-up" data-aos-delay="200">
+            <button className="px-8 py-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white font-medium rounded-full hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 focus:ring-offset-[#001a2c]">
+              Start Your Historical Journey
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Watch How Wisdom waves Works */}
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl font-bold text-[#00334e] mb-4">Watch How Wisdom waves Works</h2>
+          <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
+            See how our AI-powered system works to elevate learning and feedback
+          </p>
+          <div className="bg-gray-100 rounded-xl aspect-video flex items-center justify-center">
+            <div className="w-20 h-20 bg-[#00334e] rounded-full flex items-center justify-center text-white cursor-pointer hover:bg-[#145374] transition-colors">
+              <Play className="h-10 w-10" />
+            </div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+              Our Partners
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Trusted by Leading Organizations
+            </h2>
+            <p className="text-lg text-gray-600">
+              We partner with top educational institutions and technology companies to deliver exceptional learning experiences.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+            {[
+              { name: 'CBSE', logo: '🏫', description: 'Central Board of Secondary Education' },
+              { name: 'ICSE', logo: '🎓', description: 'Indian Certificate of Secondary Education' },
+              { name: 'IB', logo: '🌍', description: 'International Baccalaureate' },
+              { name: 'Cambridge', logo: '🎯', description: 'Cambridge Assessment International Education' },
+              { name: 'Microsoft', logo: '💻', description: 'Microsoft Education Partner' },
+              { name: 'Google', logo: '🔍', description: 'Google for Education Partner' },
+              { name: 'AWS', logo: '☁️', description: 'Amazon Web Services in Education' },
+              { name: 'IIT', logo: '🎓', description: 'Indian Institutes of Technology' },
+              { name: 'IIM', logo: '📚', description: 'Indian Institutes of Management' },
+              { name: 'UNESCO', logo: '🌐', description: 'UNESCO Global Education Coalition' }
+            ].map((partner, index) => (
+              <div 
+                key={index}
+                className="group relative bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 overflow-hidden"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-3xl mb-4 transition-transform duration-300 group-hover:scale-110">
+                    {partner.logo}
+                  <div className="flex-shrink-0">
+                    {feature.icon}
+                  </div>
+                  <div>
+                    <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
+                    <p className="text-gray-600">{feature.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Right Side - AI Learning Assistant Card */}
+            <div className="lg:col-span-2 space-y-6">
+              <div className="bg-blue-50 rounded-2xl p-6 shadow-sm border border-blue-100">
+                <div className="flex items-center justify-between mb-6">
+                  <h3 className="text-xl font-semibold text-gray-900">AI Learning Assistant</h3>
+                  <div className="flex space-x-2">
+                    <button className="p-1 rounded-full hover:bg-blue-100">
+                      <MoreHorizontal className="w-5 h-5 text-gray-500" />
+                    </button>
+                  </div>
+                </div>
+                
+                {/* AI Recommendation */}
+                <div className="bg-white p-4 rounded-xl mb-6 border border-blue-100">
+                  <div className="flex items-start space-x-3">
+                    <div className="bg-blue-100 p-2 rounded-full">
+                      <Sparkles className="w-5 h-5 text-blue-600" />
+                    </div>
+                    <div>
+                      <h4 className="font-medium text-gray-900 mb-1">AI Recommendation</h4>
+                      <p className="text-sm text-gray-600">Based on your progress, we recommend focusing on Machine Learning concepts next.</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Weekly Progress */}
+                <div className="mb-6">
+                  <h4 className="text-sm font-medium text-gray-700 mb-3">Weekly Progress</h4>
+                  <div className="grid grid-cols-7 gap-2 mb-2">
+                    {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
+                      <div key={i} className="text-center">
+                        <div className="text-xs text-gray-500 mb-1">{day}</div>
+                        <div className={`h-2 rounded-full ${i < 5 ? 'bg-blue-600' : 'bg-blue-100'}`}></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Student Success Story */}
+                <div className="bg-white p-4 rounded-xl border border-blue-100">
+                  <h4 className="text-sm font-medium text-gray-700 mb-3">Student Success Story</h4>
+                  <div className="flex items-start space-x-3">
+                    <div className="flex-shrink-0 w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600 font-medium">JD</div>
+                    <div>
+                      <p className="text-sm text-gray-700 mb-2">&ldquo;Wisdom waves transformed how I learn. The AI tutor helped me understand complex topics in half the time!&rdquo;</p>
+                      <p className="text-xs text-gray-500">- John D., Computer Science Student</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      {/* Leader's Voice Section */}
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row gap-12 items-center">
+            {/* Left Side - Quote */}
+            <div className="lg:w-1/2">
+              <div className="relative">
+                <div className="absolute -top-4 -left-4 text-blue-100 opacity-30">
+                  <svg className="w-16 h-16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                  </svg>
+                </div>
+                <blockquote className="text-xl md:text-2xl font-medium text-gray-800 mb-8 relative z-10">
+                  &ldquo;At Visdom waves, we believe that every student deserves access to quality education. Our AI-powered platform is designed to make learning more engaging, personalized, and effective for students across the globe.&rdquo;
+                </blockquote>
+                <div className="flex items-center">
+                  <div className="flex-shrink-0">
+                    <div className="h-14 w-14 rounded-full bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white text-lg font-bold">
+                      RS
+                    </div>
+                  </div>
+                  <div className="ml-4">
+                    <p className="text-lg font-semibold text-gray-900">Rakesh Sharma</p>
+                    <p className="text-blue-600">CEO & Founder, Visdom waves</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            {/* Right Side - Feature Card */}
+            <div className="lg:w-1/2">
+              <div className="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-8 text-white shadow-xl overflow-hidden relative">
+                <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full"></div>
+                <div className="relative z-10">
+                  <div className="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+                    <BookOpen className="w-6 h-6 text-white" />
+                  </div>
+                  <h3 className="text-2xl font-bold mb-4">Education for Everyone</h3>
+                  <p className="text-blue-100 mb-6">Our platform breaks down barriers to education, making quality learning accessible to students from all backgrounds.</p>
+                  
+                  <div className="grid grid-cols-2 gap-4 mb-6">
+                    <div className="bg-white/10 p-4 rounded-lg">
+                      <div className="text-2xl font-bold">50K+</div>
+                      <div className="text-sm text-blue-100 opacity-90">Active Students</div>
+                    </div>
+                    <div className="bg-white/10 p-4 rounded-lg">
+                      <div className="text-2xl font-bold">1M+</div>
+                      <div className="text-sm text-blue-100 opacity-90">Learning Hours</div>
+                    </div>
+                  </div>
+                  
+                  <button className="px-6 py-3 bg-white text-blue-700 rounded-lg font-medium hover:bg-gray-100 transition-colors flex items-center">
+                    Learn More
+                    <ChevronRight className="ml-2 w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      {/* Parent's Voice Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+              Parent&apos;s Voice
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Trusted by Parents Worldwide
+            </h2>
+            <p className="text-lg text-gray-600">
+              Hear from parents who have seen remarkable improvements in their children&apos;s learning journey.
+            </p>
+          </div>
+          
+          <div className="relative">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <ParentTestimonialCard 
+                name="Priya Sharma"
+                role="Mother of Aryan (Grade 5)"
+                testimonial="My son used to struggle with math, but since using Visdom waves, his confidence has grown tremendously. The AI-powered lessons adapt to his learning pace."
+                rating={5}
+                featured={true}
+                className="transform hover:scale-[1.02] transition-all duration-300"
+              />
+              <ParentTestimonialCard 
+                name="Rahul Mehta"
+                role="Father of Ananya (Grade 7)"
+                testimonial="The personalized learning approach has made a huge difference in my daughter's understanding of science. The 24/7 AI tutor is a game-changer!"
+                rating={5}
+                className="transform hover:scale-[1.02] transition-all duration-300"
+              />
+              <div className="hidden lg:block">
+                <ParentTestimonialCard 
+                  name="Sneha Patel"
+                  role="Mother of Rohan (Grade 3)"
+                  testimonial="I love the detailed progress reports and the ability to track my child's learning journey. The platform is incredibly intuitive for both parents and kids."
+                  rating={4}
+                  className="transform hover:scale-[1.02] transition-all duration-300"
+                />
+              </div>
+            </div>
+            
+            {/* Navigation Arrows - Desktop Only */}
+            <button className="hidden lg:flex items-center justify-center absolute left-0 top-1/2 -translate-y-1/2 -translate-x-12 w-10 h-10 rounded-full bg-white shadow-md hover:shadow-lg transition-all">
+              <ChevronLeft className="w-5 h-5 text-gray-700" />
+            </button>
+            <button className="hidden lg:flex items-center justify-center absolute right-0 top-1/2 -translate-y-1/2 translate-x-12 w-10 h-10 rounded-full bg-white shadow-md hover:shadow-lg transition-all">
+              <ChevronRight className="w-5 h-5 text-gray-700" />
+            </button>
+          </div>
+          
+          {/* Dots for Mobile */}
+          <div className="flex justify-center mt-8 space-x-2 lg:hidden">
+            {[1, 2, 3].map((dot) => (
+              <button 
+                key={dot}
+                className={`w-2.5 h-2.5 rounded-full ${dot === 1 ? 'bg-blue-600 w-6' : 'bg-gray-300'}`}
+                aria-label={`Go to slide ${dot}`}
+              />
+            ))}
+          </div>
+          
+          <div className="mt-12 text-center">
+            <button className="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-all duration-300 inline-flex items-center group">
+              Read More Stories
+              <ArrowRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Partners Section */}
+      <section className="bg-[#0a192f] py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-center text-white mb-12">Our Partners</h2>
+          
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mb-12">
+            {/* Amazon */}
+            <div className="bg-[#112240] rounded-lg p-6 flex flex-col items-center justify-center h-40 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                <span className="text-3xl">🅰️</span>
+              </div>
+              <p className="text-white text-lg font-medium">Amazon</p>
+            </div>
+
+            {/* Google */}
+            <div className="bg-[#112240] rounded-lg p-6 flex flex-col items-center justify-center h-40 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                <span className="text-3xl">G</span>
+              </div>
+              <p className="text-white text-lg font-medium">Google</p>
+            </div>
+
+            {/* Microsoft */}
+            <div className="bg-[#112240] rounded-lg p-6 flex flex-col items-center justify-center h-40 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                <span className="text-3xl">M</span>
+              </div>
+              <p className="text-white text-lg font-medium">Microsoft</p>
+            </div>
+
+            {/* Apple */}
+            <div className="bg-[#112240] rounded-lg p-6 flex flex-col items-center justify-center h-40 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                <span className="text-3xl">🍎</span>
+              </div>
+              <p className="text-white text-lg font-medium">Apple</p>
+            </div>
+
+            {/* WhatsApp */}
+            <div className="bg-[#112240] rounded-lg p-6 flex flex-col items-center justify-center h-40 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                <span className="text-3xl">💬</span>
+              </div>
+              <p className="text-white text-lg font-medium">WhatsApp</p>
+            </div>
+
+            {/* Netflix */}
+            <div className="bg-[#112240] rounded-lg p-6 flex flex-col items-center justify-center h-40 hover:shadow-lg transition-shadow">
+              <div className="w-16 h-16 mb-4 flex items-center justify-center">
+                <span className="text-3xl">N</span>
+              </div>
+              <p className="text-white text-lg font-medium">Netflix</p>
+            </div>
+          </div>
+
+          <p className="text-center text-gray-400 text-sm mt-8">
+            Backed by IIT Alumni • Made in India 🇮🇳
+          </p>
+        </div>
+      </section>
+
+      {/* Curriculum Section */}
+      <CurriculumSection />
+
+      {/* Available in 18+ Languages Section */}
+      <section className="bg-white py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center space-x-2 mb-4">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h2 className="text-3xl font-bold text-gray-900">Available in 18+ Languages</h2>
+            </div>
+            
+            <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto mb-8">
+              {/* Row 1 */}
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">GB</span>
+                <span className="text-gray-800">English</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">IN</span>
+                <span className="text-gray-800">हिंदी</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">IN</span>
+                <span className="text-gray-800">தமிழ்</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">IN</span>
+                <span className="text-gray-800">తెలుగు</span>
+              </button>
+              
+              {/* Row 2 */}
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">PK</span>
+                <span className="text-gray-800">اردو</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">FR</span>
+                <span className="text-gray-800">Français</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">DE</span>
+                <span className="text-gray-800">Deutsch</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">ES</span>
+                <span className="text-gray-800">Español</span>
+              </button>
+              
+              {/* Row 3 */}
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">SA</span>
+                <span className="text-gray-800">العربية</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">PT</span>
+                <span className="text-gray-800">Português</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">IT</span>
+                <span className="text-gray-800">Italiano</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">JP</span>
+                <span className="text-gray-800">日本語</span>
+              </button>
+              
+              {/* Row 4 */}
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">KR</span>
+                <span className="text-gray-800">한국어</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">RU</span>
+                <span className="text-gray-800">Русский</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">CN</span>
+                <span className="text-gray-800">中文</span>
+              </button>
+              <button className="flex items-center space-x-2 bg-white border border-gray-200 rounded-lg px-4 py-2 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-500">+8</span>
+                <span className="text-gray-800">More</span>
+              </button>
+            </div>
+            
+            <p className="text-gray-600 text-center max-w-2xl mx-auto">
+              Breaking language barriers to make quality education accessible to everyone
+            </p>
+          </div>
+        </div>
+      </section>
+      {/* Our Partners Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-medium mb-4">
+              Our Partners
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+              Trusted by Leading Organizations
+            </h2>
+            <p className="text-lg text-gray-600">
+              We partner with top educational institutions and technology companies to deliver exceptional learning experiences.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+            {[
+              { name: 'CBSE', logo: '🏫', description: 'Central Board of Secondary Education' },
+              { name: 'ICSE', logo: '🎓', description: 'Indian Certificate of Secondary Education' },
+              { name: 'IB', logo: '🌍', description: 'International Baccalaureate' },
+              { name: 'Cambridge', logo: '🎯', description: 'Cambridge Assessment International Education' },
+              { name: 'Microsoft', logo: '💻', description: 'Microsoft Education Partner' },
+              { name: 'Google', logo: '🔍', description: 'Google for Education Partner' },
+              { name: 'AWS', logo: '☁️', description: 'Amazon Web Services in Education' },
+              { name: 'IIT', logo: '🎓', description: 'Indian Institutes of Technology' },
+              { name: 'IIM', logo: '📚', description: 'Indian Institutes of Management' },
+              { name: 'UNESCO', logo: '🌐', description: 'UNESCO Global Education Coalition' }
+            ].map((partner, index) => (
+              <div 
+                key={index}
+                className="group relative bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-all duration-300 border border-gray-100 overflow-hidden"
+              >
+                <div className="flex flex-col items-center text-center">
+                  <div className="w-16 h-16 rounded-full bg-blue-50 flex items-center justify-center text-3xl mb-4 transition-transform duration-300 group-hover:scale-110">
+                    {partner.logo}
+                  </div>
+                  <h3 className="font-medium text-gray-900 mb-1">{partner.name}</h3>
+                  <p className="text-xs text-gray-500 line-clamp-2">{partner.description}</p>
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-blue-600/90 to-blue-700/90 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4">
+                  <span className="text-white text-sm font-medium text-center">Learn more about our partnership with {partner.name}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="mt-16 text-center">
+            <p className="text-gray-600 mb-6">Interested in becoming a partner?</p>
+            <button className="px-6 py-3 border-2 border-blue-600 text-blue-600 font-medium rounded-lg hover:bg-blue-50 transition-colors inline-flex items-center">
+              Contact Our Partnership Team
+              <ArrowUpRight className="ml-2 w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

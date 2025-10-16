@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "customSyntax": "postcss",
+  "atRules": {
+    "custom-variant": {
+      "description": "Custom variant for dark mode theming"
+    },
+    "theme": {
+      "description": "Tailwind theme configuration"
+    },
+    "apply": {
+      "description": "Tailwind @apply directive"
+    }
+  }
+}

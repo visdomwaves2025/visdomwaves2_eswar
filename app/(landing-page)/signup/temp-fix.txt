@@ -1,0 +1,4 @@
+            </div>
+          )}
+          
+          {/* Step 4: Child Details */}

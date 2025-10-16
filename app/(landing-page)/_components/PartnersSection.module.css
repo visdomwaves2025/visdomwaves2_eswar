@@ -1,0 +1,52 @@
+.partnersContainer {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.gradientLeft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  background: linear-gradient(to right, #04344a, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.gradientRight {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6rem;
+  background: linear-gradient(to left, #04344a, transparent);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.scrollContainer {
+  display: flex;
+  gap: 2rem;
+  padding: 1rem 0;
+  white-space: nowrap;
+  min-width: 100%;
+  animation: scroll 40s linear infinite;
+}
+
+.scrollContainer:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-100% / 5 * 4)); } /* Adjusted for 5 items */
+}
+
+@media (max-width: 768px) {
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-100% / 2 * 5)); } /* Adjusted for 5 items */
+  }
+}

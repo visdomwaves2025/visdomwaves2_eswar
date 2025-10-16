@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="150" cy="150" r="145" fill="#F3F4F6" stroke="#E5E7EB" stroke-width="2"/>
+  
+  <!-- Book -->
+  <rect x="90" y="100" width="120" height="160" rx="8" fill="#3B82F6" opacity="0.9"/>
+  <rect x="90" y="100" width="120" height="30" fill="#2563EB" rx="8" opacity="0.9"/>
+  <path d="M90 130H210V135C210 140.523 205.523 145 200 145H100C94.4772 145 90 140.523 90 135V130Z" fill="#1D4ED8" opacity="0.9"/>
+  
+  <!-- Pages -->
+  <rect x="100" y="140" width="100" height="110" rx="4" fill="white"/>
+  
+  <!-- Graph -->
+  <path d="M120 180L140 160L160 190L180 170" stroke="#3B82F6" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="120" cy="180" r="4" fill="#3B82F6"/>
+  <circle cx="140" cy="160" r="4" fill="#3B82F6"/>
+  <circle cx="160" cy="190" r="4" fill="#3B82F6"/>
+  <circle cx="180" cy="170" r="4" fill="#3B82F6"/>
+  
+  <!-- Lightbulb -->
+  <path d="M150 90C145.029 90 141 85.9706 141 81C141 76.0294 145.029 72 150 72C154.971 72 159 76.0294 159 81C159 85.9706 154.971 90 150 90Z" fill="#FBBF24"/>
+  <path d="M150 90V100" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="180" cy="120" r="4" fill="#10B981" opacity="0.7">
+    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="200" cy="140" r="3" fill="#8B5CF6" opacity="0.7">
+    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="100" cy="130" r="3" fill="#EC4899" opacity="0.7">
+    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

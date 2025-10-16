@@ -1,0 +1,10 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#f3f4f6"/>
+  <rect x="50" y="50" width="300" height="200" rx="8" fill="#e5e7eb"/>
+  <circle cx="150" cy="120" r="20" fill="#10b981"/>
+  <polygon points="150,110 155,120 150,130 145,120" fill="#ffffff"/>
+  <circle cx="250" cy="120" r="20" fill="#f59e0b"/>
+  <rect x="245" y="115" width="10" height="10" fill="#ffffff"/>
+  <rect x="120" y="160" width="160" height="20" rx="10" fill="#10b981"/>
+  <text x="200" y="240" text-anchor="middle" fill="#374151" font-family="Arial" font-size="12">Gamified Education</text>
+</svg>
