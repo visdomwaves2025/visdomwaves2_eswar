@@ -51,25 +51,25 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <Link href="#" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/learning-network" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Learning Network
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/discussion-forum" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Discussion Forum
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/study-groups" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Study Groups
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/support" className="text-gray-400 hover:text-green-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Support
                 </Link>
@@ -91,19 +91,19 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-purple-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/what-makes-us-different" className="text-gray-400 hover:text-purple-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-purple-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   What Makes Us Different?
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-purple-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/careers" className="text-gray-400 hover:text-purple-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-purple-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Careers
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-purple-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/partners" className="text-gray-400 hover:text-purple-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-purple-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Partners
                 </Link>
@@ -143,13 +143,13 @@ export default function Footer() {
             {/* Quick Links */}
             <ul className="space-y-3">
               <li>
-                <Link href="#" className="text-gray-400 hover:text-orange-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/write-review" className="text-gray-400 hover:text-orange-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-orange-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Write Your Review
                 </Link>
               </li>
               <li>
-                <Link href="#" className="text-gray-400 hover:text-orange-400 transition-all duration-200 flex items-center group/item">
+                <Link href="/support-center" className="text-gray-400 hover:text-orange-400 transition-all duration-200 flex items-center group/item">
                   <span className="w-1.5 h-1.5 bg-orange-500 rounded-full mr-3 opacity-0 group-hover/item:opacity-100 transition-opacity"></span>
                   Support Center
                 </Link>
@@ -207,15 +207,15 @@ export default function Footer() {
               {/* Legal Links and Copyright */}
               <div className="flex flex-col items-center lg:items-end space-y-4">
                 <div className="flex flex-wrap justify-center lg:justify-end gap-6">
-                  <Link href="#" className="text-gray-400 hover:text-white text-sm transition-colors relative group">
+                  <Link href="/privacy-policy" className="text-gray-400 hover:text-white text-sm transition-colors relative group">
                     Privacy Policy
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 group-hover:w-full transition-all duration-300"></span>
                   </Link>
-                  <Link href="#" className="text-gray-400 hover:text-white text-sm transition-colors relative group">
+                  <Link href="/terms-of-service" className="text-gray-400 hover:text-white text-sm transition-colors relative group">
                     Terms of Service
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 group-hover:w-full transition-all duration-300"></span>
                   </Link>
-                  <Link href="#" className="text-gray-400 hover:text-white text-sm transition-colors relative group">
+                  <Link href="/cookie-policy" className="text-gray-400 hover:text-white text-sm transition-colors relative group">
                     Cookie Policy
                     <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 group-hover:w-full transition-all duration-300"></span>
                   </Link>

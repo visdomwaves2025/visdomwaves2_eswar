@@ -171,7 +171,7 @@ export default function About() {
               <div key={index} className="text-center relative group transition-transform">
                 <div className={`absolute -top-2 -right-2 ${step.badgeBg} text-white text-xs font-bold w-7 h-7 rounded-full flex items-center justify-center shadow-md`}>{String(index + 1).padStart(2, '0')}</div>
                 <div className={`${step.containerSize ?? 'w-20 h-20'} mx-auto mb-6 flex items-center justify-center ${step.shape} ${step.gradient} ring-4 ${step.ring} shadow-lg transform ${step.hover ?? ''}` }>
-                  <step.icon className={`${step.size ?? 'h-10 w-10'} ${step.iconClass}`} />
+                  {React.createElement(step.icon, { className: `${step.size ?? 'h-10 w-10'} ${step.iconClass}` })}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-4">{step.title}</h3>
                 <p className="text-gray-600">{step.description}</p>
@@ -213,7 +213,7 @@ export default function About() {
               }
             ].map((milestone, index) => (
               <div key={index} className="bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 text-center">
-                <milestone.icon className="h-12 w-12 text-green-500 mx-auto mb-4" />
+                {React.createElement(milestone.icon, { className: "h-12 w-12 text-green-500 mx-auto mb-4" })}
                 <div className="text-4xl font-bold text-gray-900 mb-2">{milestone.number}</div>
                 <div className="text-gray-600 font-medium">{milestone.label}</div>
               </div>

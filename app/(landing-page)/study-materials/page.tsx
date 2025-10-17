@@ -1,3 +1,4 @@
+import React from 'react';
 import { BookOpen, FileText, GraduationCap, School, Search, Download, Eye } from 'lucide-react';
 
 export default function StudyMaterials() {
@@ -64,7 +65,7 @@ export default function StudyMaterials() {
               <div key={index} className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow">
                 <div className="flex items-start space-x-4">
                   <div className="w-16 h-16 bg-[#e8e8e8] rounded-lg flex items-center justify-center flex-shrink-0">
-                    <material.icon className="h-8 w-8 text-[#5588a3]" />
+                    {React.createElement(material.icon, { className: "h-8 w-8 text-[#5588a3]" })}
                   </div>
                   <div className="flex-1">
                     <h3 className="text-2xl font-bold text-[#00334e] mb-3">{material.title}</h3>

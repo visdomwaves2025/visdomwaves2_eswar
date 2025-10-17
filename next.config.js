@@ -1,11 +1,5 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
-  trailingSlash: true,
-  distDir: 'out',
-  basePath: '',
-  assetPrefix: '',
-  
   // Performance optimizations
   experimental: {
     optimizeCss: true,
@@ -30,7 +24,6 @@ const nextConfig = {
   
   // Image optimization
   images: {
-    unoptimized: true,
     qualities: [50, 75, 85, 100],
     formats: ['image/webp', 'image/avif'],
   },

@@ -175,7 +175,7 @@ export default function Parents() {
             {features.map((feature, index) => (
               <div key={index} className="group bg-white p-8 rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
                 <div className="w-14 h-14 bg-green-500 rounded-xl flex items-center justify-center text-white mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <feature.icon className="h-6 w-6" />
+                  {React.createElement(feature.icon, { className: "h-6 w-6" })}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-4">
                   {feature.title}

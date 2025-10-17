@@ -1,0 +1,106 @@
+# Next.js Static Export - cPanel Configuration
+RewriteEngine On
+
+# Disable MultiViews to prevent conflicts
+Options -MultiViews
+
+# Force HTTPS (optional - uncomment if needed)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# CRITICAL: Handle CSS files explicitly FIRST
+RewriteRule ^_next/static/css/(.*)\.css$ /_next/static/css/$1.css [L,T=text/css]
+
+# Handle Next.js static JavaScript files
+RewriteRule ^_next/static/chunks/(.*)\.js$ /_next/static/chunks/$1.js [L,T=application/javascript]
+
+# Handle all Next.js static assets
+RewriteCond %{REQUEST_URI} ^/_next/static/
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(.*)$ $1 [L]
+
+# Serve static assets directly if they exist
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} \.(jpg|jpeg|png|gif|svg|css|js|ico|woff|woff2|ttf|eot|mp4|pdf)$
+RewriteRule ^(.*)$ $1 [L]
+
+# Handle API routes (serve from static files if they exist)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^api/(.*)$ /api/$1.html [L,QSA]
+
+# Handle dynamic routes - try exact file first, then with .html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/_next/
+RewriteRule ^([^.]+)/?$ /$1.html [L,QSA]
+
+# Handle nested routes (like company/company-profile)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/_next/
+RewriteRule ^([^/]+)/([^.]+)/?$ /$1/$2.html [L,QSA]
+
+# Fallback to index.html for SPA behavior (but not for _next assets)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/_next/
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule . /index.html [L]
+
+# Proper MIME types - CRITICAL for CSS
+<IfModule mod_mime.c>
+    AddType text/css .css
+    AddType application/javascript .js
+    AddType application/json .json
+    AddType image/svg+xml .svg
+    AddType font/woff .woff
+    AddType font/woff2 .woff2
+    AddType video/mp4 .mp4
+    AddType application/pdf .pdf
+</IfModule>
+
+# Additional MIME type handling
+<FilesMatch "\.css$">
+    Header set Content-Type "text/css"
+</FilesMatch>
+
+<FilesMatch "\.js$">
+    Header set Content-Type "application/javascript"
+</FilesMatch>
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
+
+# Cache static assets
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$">
+    ExpiresActive On
+    ExpiresDefault "access plus 1 year"
+    Header append Cache-Control "public, immutable"
+</FilesMatch>
+
+# Cache HTML files for shorter period
+<FilesMatch "\.(html)$">
+    ExpiresActive On
+    ExpiresDefault "access plus 1 hour"
+    Header append Cache-Control "public, must-revalidate"
+</FilesMatch>
+
+# Gzip compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Error pages
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html

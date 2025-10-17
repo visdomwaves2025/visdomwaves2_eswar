@@ -1,7 +1,7 @@
 "use client";
 
 import { Brain, Mic, Shield, Zap, Code, Database, Globe, Cpu, GraduationCap, CircuitBoard, KeyRound, CircleHelp, BarChart3, Globe2, Gauge, ListFilter } from 'lucide-react';
-import { useRef, useEffect, useCallback } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -75,7 +75,7 @@ export default function Patents() {
       <div className="p-4 sm:p-5 md:p-6 lg:p-7 flex flex-col h-full">
         <div className="flex items-start mb-3 sm:mb-4 md:mb-5">
           <div className="bg-green-500 p-2 sm:p-2.5 rounded-lg mr-3 sm:mr-4 flex-shrink-0 transform transition-transform duration-300 group-hover:rotate-6">
-            <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
+            {React.createElement(item.icon, { className: "w-4 h-4 sm:w-5 sm:h-5 text-white" })}
           </div>
           <h3 className="text-sm sm:text-base md:text-lg font-bold text-gray-900 line-clamp-2 leading-tight">
             {item.title}
