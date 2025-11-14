@@ -11,6 +11,7 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Clock,
   Star,
+  ClipboardCheck,
 } from "lucide-react";
 
 interface Props {
@@ -115,6 +116,19 @@ export function TopicSidebar({ subjectId, chapterId, topicId }: Props) {
           </div>
         </div>
       </div>
+
+      {/* Take Assessment Button */}
+      <div className="px-4 pb-2">
+        <Button
+          onClick={() => router.push(`/user-panel/academics/${subjectId}/${chapterId}/${topicId}/assessment`)}
+          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
+        >
+          <ClipboardCheck className="h-4 w-4 mr-2" />
+          Take Assessment
+        </Button>
+      </div>
+
+      <Separator className="mx-4" />
 
       {/* Scrollable list */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">

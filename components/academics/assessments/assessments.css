@@ -1,0 +1,502 @@
+.AssessmentScreen {
+  padding: 0.8rem 2rem;
+  background-color: #f5f3fe;
+  min-height: calc(100vh - 80px);
+}
+
+.AssessmentScreen .SubmitButton {
+  text-transform: none;
+  border: none;
+  background-color: #5655bd;
+  padding: 0.5rem 2rem;
+  border-radius: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.AssessmentScreen .SubmitButton:hover {
+  background-color: #4544a5;
+  transform: scale(1.05);
+}
+
+.AssessmentScreen .SubmitButton:disabled {
+  background-color: #9999bd;
+  cursor: not-allowed;
+  transform: scale(1);
+}
+
+.Assessment_Header {
+  display: flex;
+  gap: 2rem;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.StickyHeader {
+  position: sticky;
+  top: 0;
+  background-color: #fff;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.StickyHeader img {
+  width: 10.5rem;
+  padding-top: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.VisdomWavesLogo img {
+  width: 10.5rem;
+  padding-top: 0.5rem;
+  padding-left: 0.5rem;
+}
+
+.Assessment_Titles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.AssessmentTitle {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.LevelTitle {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.GoBackButton {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.GoBackButton:hover {
+  background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.Timer {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.Timer img {
+  width: 2.2rem;
+}
+
+.TimerText {
+  display: flex;
+  flex-direction: column;
+}
+
+.TimerValue {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.TimeElapsed {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.QuestionsContainer {
+  background-color: #fbfbfb;
+  padding: 2.5rem 3rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.Questions {
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.Questions h2 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.Questions ul {
+  padding-left: 0;
+  margin-top: 1rem;
+  list-style: none;
+}
+
+.Questions ul li {
+  border: 1px solid #ddd;
+  margin-bottom: 0.8rem;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.Questions ul li:hover {
+  background-color: #f8f8f8;
+}
+
+.Questions ul li.selected-list-item {
+  position: relative;
+  box-shadow: 0 2px 8px rgba(54, 15, 106, 0.2);
+  border: 1px solid #802fd1;
+  background-color: #faf8ff;
+}
+
+.Questions ul li.selected-list-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background-color: #802fd1;
+}
+
+.Questions ul li label {
+  width: 100%;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.Questions ul li label input[type=radio].purple-radio {
+  accent-color: #802fd1;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.Questions ul li label input[type=checkbox].purple-checkbox {
+  accent-color: #802fd1;
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+.custom-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 100;
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  min-width: 300px;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.popup-buttons button {
+  text-transform: none;
+  border: none;
+  background-color: #5655bd;
+  padding: 0.5rem 2rem;
+  border-radius: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.popup-buttons button:hover {
+  background-color: #4544a5;
+  transform: scale(1.05);
+}
+
+.ButtonArea {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.question-divider {
+  border: none;
+  border-top: 1.5px solid #959595;
+  margin: 1rem 0;
+}
+
+.alert {
+  background-color: #f44336e2;
+  color: white;
+  padding: 12px;
+  text-align: center;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  z-index: 10000;
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Level 3 Specific Styles */
+.Questions ul li.over {
+  outline: 2px dashed #5655bd;
+  animation: drop-zone 1.5s cubic-bezier(0, 0, 0, 1) infinite;
+}
+
+@keyframes drop-zone {
+  from {
+    box-shadow: 0 0 0 0 #5655bd;
+  }
+  to {
+    box-shadow: 0 0 0 25px transparent;
+  }
+}
+
+[draggable] {
+  cursor: grab;
+}
+
+[draggable]:active {
+  cursor: grabbing;
+}
+
+/* Exam Screen Styles */
+.ExamScreen {
+  min-height: 100vh;
+  background-color: #ded9f7;
+}
+
+.LevelScreen__StickyNavbar {
+  position: sticky;
+  top: 0;
+  background-color: #ded9f7;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 2rem;
+  z-index: 100;
+}
+
+.mainscreen {
+  background-color: #ded9f7;
+  min-height: 88vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.mainscreen__container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1200px;
+  background-color: azure;
+  border-radius: 0.5rem;
+  padding: 2rem;
+}
+
+.mainscreen__insidescreen {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.mainscreen__insidescreen__text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.mainscreen__insidescreen__text__heading h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: rgb(154, 98, 207);
+  margin-bottom: 1rem;
+}
+
+.mainscreen__insidescreen__text__paragraph p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: justify;
+  color: #333;
+}
+
+.mainscreen__insidescreen__text__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 140px);
+  gap: 1.5rem;
+  padding: 2rem 0;
+  justify-content: center;
+}
+
+.mainscreen__insidescreen__text__buttons__btn {
+  background-color: #ded9f7;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.mainscreen__insidescreen__text__buttons__btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  background-color: #d0c8f7;
+}
+
+.mainscreen__insidescreen__text__buttons__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mainscreen__insidescreen__text__buttons__btn img {
+  height: 2rem;
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+}
+
+.mainscreen__insidescreen__image img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Instructions Screen Styles */
+.Instructions__AssessmentScreen {
+  padding: 2rem;
+  background-color: #f5f3fe;
+  min-height: calc(100vh - 80px);
+}
+
+.Instructions__Container {
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.1);
+}
+
+.Instructions__Container__InstructionsBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.Instructions__Container__InstructionsBox__InstructionsTitle {
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.Instructions__Container__InstructionsBox__InstructionsTitle h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.Instructions__Container__InstructionsBox__InstructionsTitle__icon {
+  display: inline-block;
+  margin-left: 1rem;
+  cursor: pointer;
+}
+
+.Instructions__Container__InstructionsBox__InstructionsTitle__icon img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.Instructions__Container__InstructionsBox__InstructionPoints ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 2rem;
+}
+
+.Instructions__Container__InstructionsBox__InstructionPoints ol li {
+  padding: 0.5rem 0;
+  line-height: 1.6;
+  color: #333;
+}
+
+.Instructions__Container__StartButton {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0;
+}
+
+.Instructions__Container__StartButton_btn {
+  background-color: #5655bd;
+  padding: 0.75rem 3rem;
+  border-radius: 1rem;
+  color: white;
+  cursor: pointer;
+  border: none;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.Instructions__Container__StartButton_btn:hover {
+  background-color: #4544a5;
+  transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .Assessment_Header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .QuestionsContainer {
+    padding: 1.5rem;
+    width: 95%;
+  }
+
+  .mainscreen__insidescreen__text__buttons {
+    grid-template-columns: repeat(2, 120px);
+    gap: 1rem;
+  }
+
+  .Instructions__Container {
+    width: 95%;
+    padding: 1.5rem;
+  }
+}

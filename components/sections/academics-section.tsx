@@ -38,6 +38,7 @@ import {
   Award,
   Star,
   MoreHorizontal,
+  ClipboardCheck,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
@@ -195,6 +196,76 @@ export function AcademicsSection() {
         </div>
       </div> */}
 
+      {/* Take Assessment Banner */}
+      <Card className="border-2 border-blue-500 bg-gradient-to-r from-blue-50 to-indigo-50 shadow-lg">
+        <CardContent className="p-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-lg flex items-center justify-center shadow-md">
+                <ClipboardCheck className="h-6 w-6 text-white" />
+              </div>
+              <div>
+                <h2 className="text-lg font-bold text-gray-900">Take Assessment</h2>
+                <p className="text-sm text-gray-600">Test your knowledge with our 4-level assessment system</p>
+              </div>
+            </div>
+            <Button
+              onClick={() => {
+                // Scroll to subjects section
+                const firstSubject = academicsData.subjects[0];
+                if (firstSubject && firstSubject.chapters[0] && firstSubject.chapters[0].topics[0]) {
+                  const topic = firstSubject.chapters[0].topics[0];
+                  router.push(`/user-panel/academics/${firstSubject.id}/${firstSubject.chapters[0].id}/${topic.id}/assessment`);
+                }
+              }}
+              className="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md"
+            >
+              <ClipboardCheck className="h-4 w-4 mr-2" />
+              Start Assessment
+            </Button>
+          </div>
+          <Separator className="my-3" />
+          <div className="grid grid-cols-4 gap-3">
+            <div className="bg-white rounded-lg p-3 shadow-sm border border-gray-200">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-green-700">1</span>
+                </div>
+                <span className="text-xs font-semibold text-gray-700">Level 1</span>
+              </div>
+              <p className="text-[10px] text-gray-500">Single Choice MCQs</p>
+            </div>
+            <div className="bg-white rounded-lg p-3 shadow-sm border border-gray-200">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-blue-700">2</span>
+                </div>
+                <span className="text-xs font-semibold text-gray-700">Level 2</span>
+              </div>
+              <p className="text-[10px] text-gray-500">2-Answer Choice</p>
+            </div>
+            <div className="bg-white rounded-lg p-3 shadow-sm border border-gray-200">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-purple-700">3</span>
+                </div>
+                <span className="text-xs font-semibold text-gray-700">Level 3</span>
+              </div>
+              <p className="text-[10px] text-gray-500">Sequence Ordering</p>
+            </div>
+            <div className="bg-white rounded-lg p-3 shadow-sm border border-gray-200">
+              <div className="flex items-center gap-2 mb-1">
+                <div className="w-6 h-6 bg-orange-100 rounded-full flex items-center justify-center">
+                  <span className="text-xs font-bold text-orange-700">4</span>
+                </div>
+                <span className="text-xs font-semibold text-gray-700">Level 4</span>
+              </div>
+              <p className="text-[10px] text-gray-500">Multi-Answer Choice</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
       <div className={`grid ${selectedTopic ? "lg:grid-cols-4" : "lg:grid-cols-1"} gap-4`}>
         {/* Full Width Subjects */}
         <div className={`${selectedTopic ? "lg:col-span-3" : "lg:col-span-1"}`}>
@@ -277,27 +348,46 @@ export function AcademicsSection() {
                                         {chapter.topics.map((topic) => (
                                           <div
                                             key={topic.id}
-                                            className={`p-1.5 rounded-md cursor-pointer transition-all duration-150 hover:bg-blue-50 flex items-center gap-2 ml-2 ${
+                                            className={`p-1.5 rounded-md transition-all duration-150 hover:bg-blue-50 flex items-center gap-2 ml-2 ${
                                               selectedTopic?.id === topic.id
                                                 ? "bg-blue-50 border border-blue-200"
                                                 : "border border-transparent"
                                             }`}
-                                            onClick={() => {
-                                                router.push(`/academics/${subject.id}/${chapter.id}/${topic.id}/syllabus`)
-                                              }}
                                           >
                                             {getStatusIcon(topic.status)}
-                                            <div className="flex-1 min-w-0">
+                                            <div 
+                                              className="flex-1 min-w-0 cursor-pointer"
+                                              onClick={() => {
+                                                router.push(`/user-panel/academics/${subject.id}/${chapter.id}/${topic.id}/syllabus`)
+                                              }}
+                                            >
                                               <h4 className="text-xs font-medium text-gray-900 truncate">{topic.name}</h4>
                                               <div className="flex items-center gap-2 mt-0.5">
                                                 <Badge className={`text-[10px] px-1 py-0.5 ${getDifficultyColor(topic.difficulty)}`}>{topic.difficulty}</Badge>
                                                 <span className="text-[10px] text-gray-500">{topic.duration}</span>
                                               </div>
                                             </div>
+                                            <Button
+                                              size="sm"
+                                              variant="ghost"
+                                              className="h-7 w-7 p-0 hover:bg-blue-100"
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                router.push(`/user-panel/academics/${subject.id}/${chapter.id}/${topic.id}/assessment`)
+                                              }}
+                                              title="Take Assessment"
+                                            >
+                                              <ClipboardCheck className="h-3.5 w-3.5 text-blue-600" />
+                                            </Button>
                                             {topic.status === "completed" && (
                                               <Award className="h-3 w-3 text-green-600" />
                                             )}
-                                            <ChevronRight className="h-3 w-3 text-gray-400" />
+                                            <ChevronRight 
+                                              className="h-3 w-3 text-gray-400 cursor-pointer" 
+                                              onClick={() => {
+                                                router.push(`/user-panel/academics/${subject.id}/${chapter.id}/${topic.id}/syllabus`)
+                                              }}
+                                            />
                                           </div>
                                         ))}
                                       </div>

@@ -8,5 +8,12 @@
     "typescriptreact": "javascript"
   },
   "editor.inlineSuggest.enabled": true,
-  "git.ignoreLimitWarning": true
+  "git.ignoreLimitWarning": true,
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.exclude": {
+    "**/app/take-test": true
+  },
+  "search.exclude": {
+    "**/app/take-test": true
+  }
 }

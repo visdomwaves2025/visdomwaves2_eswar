@@ -1,0 +1,289 @@
+/* Proctor Panel Styles */
+.proctor-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  min-width: 280px;
+  max-width: 400px;
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.proctor-panel.expanded {
+  max-height: 600px;
+}
+
+.proctor-panel-header {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #00334e 0%, #145374 100%);
+  color: white;
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 14px;
+  user-select: none;
+}
+
+.proctor-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.proctor-panel-toggle {
+  transition: transform 0.3s ease;
+}
+
+.proctor-panel-content {
+  padding: 16px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.proctor-main-counters {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.proctor-counter-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.proctor-counter-label {
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 500;
+}
+
+.proctor-counter-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.proctor-detection-counters {
+  margin-bottom: 16px;
+}
+
+.proctor-detection-counters h4 {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.proctor-detection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.proctor-detection-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #374151;
+}
+
+.proctor-detection-item i {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.proctor-export-btn {
+  width: 100%;
+  padding: 10px;
+  background: #00334e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s ease;
+}
+
+.proctor-export-btn:hover {
+  background: #145374;
+}
+
+/* Warning Overlay */
+.proctor-warning-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.proctor-warning-box {
+  background: white;
+  padding: 32px 40px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  text-align: center;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.proctor-warning-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.proctor-warning-text {
+  font-size: 18px;
+  color: #1f2937;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Auto-Submit Modal */
+.proctor-autosubmit-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+}
+
+.proctor-autosubmit-content {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 600px;
+  text-align: center;
+}
+
+.proctor-autosubmit-content h2 {
+  color: #dc2626;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.proctor-autosubmit-content p {
+  color: #4b5563;
+  margin-bottom: 30px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.proctor-log-summary {
+  background: #f9fafb;
+  padding: 20px;
+  border-radius: 12px;
+  margin-top: 20px;
+  text-align: left;
+}
+
+.proctor-log-summary h3 {
+  font-size: 16px;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.proctor-log-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.proctor-log-summary li {
+  padding: 8px 0;
+  color: #6b7280;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.proctor-log-summary li:last-child {
+  border-bottom: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .proctor-panel {
+    right: 10px;
+    bottom: 10px;
+    min-width: 260px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .proctor-detection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .proctor-warning-box {
+    margin: 20px;
+    padding: 24px 28px;
+  }
+
+  .proctor-warning-text {
+    font-size: 16px;
+  }
+}
